@@ -557,10 +557,10 @@ nodes=TestPage
 		}
 		$content = $wikiPage->getContent( \MediaWiki\Revision\RevisionRecord::RAW );
 
-		if ( !$content ) {
+		if ( !$content instanceof \MediaWiki\Content\TextContent ) {
 			return null;
 		}
-		return $content->getNativeData();
+		return $content->getText();
 	}
 
 	/**

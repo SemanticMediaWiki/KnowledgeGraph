@@ -34,7 +34,7 @@ class KnowledgeGraphEnsureKnowledgeGraphOptionsPageExistsTest extends MediaWikiI
 		$this->assertSame( CONTENT_MODEL_JAVASCRIPT, $content->getModel() );
 
 		$expectedText = rtrim( file_get_contents( __DIR__ . '/../../../data/KnowledgeGraphOptions.js' ) );
-		$this->assertSame( $expectedText, rtrim( $content->getNativeData() ) );
+		$this->assertSame( $expectedText, rtrim( $content->getText() ) );
 
 		$revision = $wikiPage->getRevisionRecord();
 		$this->assertSame( 'MediaWiki default', $revision->getUser()->getName() );
@@ -55,7 +55,7 @@ class KnowledgeGraphEnsureKnowledgeGraphOptionsPageExistsTest extends MediaWikiI
 		$this->assertSame( $revisionBefore, $wikiPage->getRevisionRecord()->getId() );
 		$this->assertSame(
 			'existing custom content',
-			$wikiPage->getContent( \MediaWiki\Revision\RevisionRecord::RAW )->getNativeData()
+			$wikiPage->getContent( \MediaWiki\Revision\RevisionRecord::RAW )->getText()
 		);
 	}
 
