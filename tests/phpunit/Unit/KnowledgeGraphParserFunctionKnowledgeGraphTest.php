@@ -46,7 +46,6 @@ class KnowledgeGraphParserFunctionKnowledgeGraphTest extends MediaWikiIntegratio
 		$reflection = new ReflectionClass( KnowledgeGraph::class );
 
 		$graphsProp = $reflection->getProperty( 'graphs' );
-		$graphsProp->setAccessible( true );
 		$graphsProp->setValue( null, [] );
 	}
 

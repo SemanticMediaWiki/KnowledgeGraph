@@ -31,12 +31,10 @@ class KnowledgeGraphApiLoadCategoriesBuildPropertiesListTest extends MediaWikiIn
 
 		$reflection = new ReflectionClass( \SMW\StoreFactory::class );
 		$instanceProp = $reflection->getProperty( 'instance' );
-		$instanceProp->setAccessible( true );
 		$instanceProp->setValue( null, [ $GLOBALS['smwgDefaultStore'] => $storeMock ] );
 
 		$kgReflection = new ReflectionClass( KnowledgeGraph::class );
 		$kgStoreProp = $kgReflection->getProperty( 'SMWStore' );
-		$kgStoreProp->setAccessible( true );
 		$kgStoreProp->setValue( null, $storeMock );
 
 		return $storeMock;
@@ -65,7 +63,6 @@ class KnowledgeGraphApiLoadCategoriesBuildPropertiesListTest extends MediaWikiIn
 		$reflection = new ReflectionClass( KnowledgeGraphApiLoadCategories::class );
 
 		$method = $reflection->getMethod( 'buildPropertiesList' );
-		$method->setAccessible( true );
 
 		return $method->invokeArgs( $instance, $args );
 	}

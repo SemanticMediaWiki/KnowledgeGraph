@@ -65,7 +65,6 @@ class KnowledgeGraphSetSemanticDataFromApiProcessingTest extends MediaWikiIntegr
 
 		$reflection = new ReflectionClass( KnowledgeGraph::class );
 		$externalFormatterValuesProp = $reflection->getProperty( 'externalFormatterValues' );
-		$externalFormatterValuesProp->setAccessible( true );
 		$externalFormatterValuesProp->setValue( null, [] );
 	}
 
@@ -284,7 +283,6 @@ class KnowledgeGraphSetSemanticDataFromApiProcessingTest extends MediaWikiIntegr
 
 		$reflection = new ReflectionClass( KnowledgeGraph::class );
 		$method = $reflection->getMethod( 'makeRelationKey' );
-		$method->setAccessible( true );
 		$relKey = $method->invoke( null, $source, $target, 'KGProcDupRel' );
 
 		$this->relationsSeen = [ $relKey => true ];

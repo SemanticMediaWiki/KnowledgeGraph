@@ -13,7 +13,6 @@ class KnowledgeGraphMakeRelationKeyTest extends TestCase {
 	private function invokeMakeRelationKey( string $a, string $b, string $prop ): string {
 		$reflection = new ReflectionClass( KnowledgeGraph::class );
 		$method = $reflection->getMethod( 'makeRelationKey' );
-		$method->setAccessible( true );
 
 		return $method->invoke( null, $a, $b, $prop );
 	}

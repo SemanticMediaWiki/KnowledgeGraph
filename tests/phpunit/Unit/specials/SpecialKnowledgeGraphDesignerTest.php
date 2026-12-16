@@ -123,7 +123,6 @@ class SpecialKnowledgeGraphDesignerTest extends TestCase {
 		$specialPage = new SpecialKnowledgeGraphDesigner();
 
 		$reflectionMethod = new ReflectionMethod( $specialPage, 'getGroupName' );
-		$reflectionMethod->setAccessible( true );
 
 		$this->assertSame( 'knowledgegraph', $reflectionMethod->invoke( $specialPage ) );
 	}

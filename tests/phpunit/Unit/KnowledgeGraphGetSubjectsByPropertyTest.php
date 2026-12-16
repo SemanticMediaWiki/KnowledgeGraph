@@ -19,7 +19,6 @@ class KnowledgeGraphGetSubjectsByPropertyTest extends TestCase {
 
 		$reflection = new ReflectionClass( KnowledgeGraph::class );
 		$property = $reflection->getProperty( 'SMWStore' );
-		$property->setAccessible( true );
 		$property->setValue( null, $this->storeMock );
 	}
 

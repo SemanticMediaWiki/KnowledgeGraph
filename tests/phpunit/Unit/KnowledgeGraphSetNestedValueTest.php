@@ -14,7 +14,6 @@ class KnowledgeGraphSetNestedValueTest extends TestCase {
 	private function invokeSetNestedValue( array $array, string $path, $value ): array {
 		$reflection = new ReflectionClass( KnowledgeGraph::class );
 		$method = $reflection->getMethod( 'setNestedValue' );
-		$method->setAccessible( true );
 
 		return $method->invoke( null, $array, $path, $value );
 	}

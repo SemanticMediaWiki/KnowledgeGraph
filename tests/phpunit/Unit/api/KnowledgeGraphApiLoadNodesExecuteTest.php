@@ -68,12 +68,10 @@ class KnowledgeGraphApiLoadNodesExecuteTest extends ApiTestCase {
 
 		$reflection = new ReflectionClass( \SMW\StoreFactory::class );
 		$instanceProp = $reflection->getProperty( 'instance' );
-		$instanceProp->setAccessible( true );
 		$instanceProp->setValue( null, [ $GLOBALS['smwgDefaultStore'] => $storeMock ] );
 
 		$kgReflection = new ReflectionClass( KnowledgeGraph::class );
 		$kgStoreProp = $kgReflection->getProperty( 'SMWStore' );
-		$kgStoreProp->setAccessible( true );
 		$kgStoreProp->setValue( null, $storeMock );
 
 		return $storeMock;

@@ -15,7 +15,6 @@ class KnowledgeGraphApiLoadPropertiesTest extends TestCase {
 
 	private function callExpandInverseProperties( array $properties, bool $inversePropsIncluded ): array {
 		$reflection = new ReflectionMethod( KnowledgeGraphApiLoadProperties::class, 'expandInverseProperties' );
-		$reflection->setAccessible( true );
 		return $reflection->invoke( null, $properties, $inversePropsIncluded );
 	}
 
