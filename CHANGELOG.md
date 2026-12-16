@@ -8,9 +8,11 @@ This project adheres to [Semantic Versioning](https://semver.org/) and
 
 ### Changed
 - Bump bundled `vis-network` from 9.1.13 to 10.1.4 [`8807e01`](https://github.com/SemanticMediaWiki/KnowledgeGraph/commit/8807e01)
+- CI matrix now tests MediaWiki 1.47 instead of 1.46 [`82d43d0`](https://github.com/SemanticMediaWiki/KnowledgeGraph/commit/82d43d0)
 
 ### Fixed
 - Fix Special:KnowledgeGraphDesigner breaking Special:SpecialPages on MediaWiki 1.47 and causing a deprecation warning on 1.46 [`767c80e`](https://github.com/SemanticMediaWiki/KnowledgeGraph/commit/767c80e)
+- Fix reading `MediaWiki:KnowledgeGraphOptions` and the `graph-options` and `property-options` parser function arguments on MediaWiki 1.47, which removed `Content::getNativeData()` [`0066549`](https://github.com/SemanticMediaWiki/KnowledgeGraph/commit/0066549)
 
 ## [3.2.0] - 2026-10-14
 
