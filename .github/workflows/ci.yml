@@ -49,7 +49,7 @@ jobs:
             database_image: "mariadb:11.2"
             coverage: true
             experimental: false
-          - mediawiki_version: '1.46'
+          - mediawiki_version: '1.47'
             smw_version: 7.4.1
             php_version: 8.5
             database_type: mysql

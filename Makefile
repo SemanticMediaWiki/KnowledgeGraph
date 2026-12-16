@@ -30,6 +30,18 @@ COMPOSER_EXT?=true
 # check for build dir and git submodule init if it does not exist
 include build/Makefile
 
+# TEMPORARY: MediaWiki 1.47 makes Parsoid the default parser, so SMW stores no in-text
+# annotations and only the last parser function call of a page. Switch back to the legacy
+# parser on 1.47 until SMW supports Parsoid, see
+# https://github.com/SemanticMediaWiki/SemanticMediaWiki/issues/7205
+ifeq ($(MW_VERSION),1.47)
+composer-test composer-test-coverage: .smw-legacy-parser
+
+.PHONY: .smw-legacy-parser
+.smw-legacy-parser: .init
+	$(compose-exec-wiki) bash -c "grep -q wgUseParsoidParser LocalSettings.php || echo '\$$wgUseParsoidParser = false;' >> LocalSettings.php"
+endif
+
 .PHONY: composer-phan
 composer-phan: .init ## Run Phan static analysis
 	$(compose-exec-wiki) bash -c "cd $(EXTENSION_FOLDER) && composer phan $(COMPOSER_PARAMS)"
