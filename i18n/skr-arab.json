@@ -5,6 +5,7 @@
 			"Tauqeerkhansurani"
 		]
 	},
+	"knowledge-graph-name": "نالج گراف",
 	"knowledge-graph-desc": "VisNetwork.js نال SemanticMediawiki وچ علمی خاکہ بصری طور تے ݙکھیندا ہے",
 	"knowledge-graph-wrapper-loading": "خاکہ لوڈ تھیندا پیا ہے...",
 	"apihelp-knowledgegraph-load-nodes-summary": "ݙتے مضموناں دیاں معنوی خصوصیات حاصل کرو",
