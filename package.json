@@ -40,7 +40,7 @@
     ]
   },
   "devDependencies": {
-    "copy-files-from-to": "^4.0.1",
+    "copy-files-from-to": "^5.0.0",
     "eslint": "^8.57.1",
     "eslint-config-wikimedia": "^0.33.1",
     "insert-line": "^1.1.0",
