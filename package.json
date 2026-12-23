@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "vis-network": "10.1.7"
+    "vis-network": "10.3.0"
   },
   "scripts": {
     "postinstall": "copy-files-from-to && node resources/utility/inject-nomin.js",
